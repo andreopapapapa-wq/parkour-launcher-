@@ -7,7 +7,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - run: unzip -o ParkourLauncher.zip
+      - run: for f in *.zip; do unzip -o "$f"; done
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
@@ -17,7 +17,7 @@ jobs:
           gradle-version: 8.7
       - name: Build
         working-directory: ParkourLauncher
-        run: gradle assembleDebug --no-daemon
+        run: gradle assembleDebug --no-daemon || (sleep 90 && gradle assembleDebug --no-daemon)
       - uses: actions/upload-artifact@v4
         with:
           name: ParkourLauncher-apk
